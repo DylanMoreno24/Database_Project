@@ -8,8 +8,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.databaseproject.RoomDAO.Room;
-
 /**
  * All SQL for the Room table
  * RoomDAO
