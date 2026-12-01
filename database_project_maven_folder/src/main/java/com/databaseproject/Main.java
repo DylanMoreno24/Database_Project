@@ -1,11 +1,9 @@
 package com.databaseproject;
 
-import java.sql.SQLException;
+import com.databaseproject.gui.LoginFrame;
 
 public class Main {
-    public static void main(String[] args) throws SQLException {
-        EmployeeDAO dao = new EmployeeDAO();
-        boolean result = dao.validateLogin(4172,"Harbor#8");
-        System.out.println(result);
+    public static void main(String[] args) {
+        javax.swing.SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 }

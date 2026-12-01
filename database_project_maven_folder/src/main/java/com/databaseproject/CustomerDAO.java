@@ -88,4 +88,32 @@ public class CustomerDAO {
         }
         return results;
     }
+
+    /**
+     * Finds a customer by their ID.
+     *
+     * @param customerID ID of the customer to find
+     * @return the matching customer, or null if no customer has that ID
+     * @throws SQLException if the database cannot be reached or the query fails
+     */
+    public Customer findById(int customerID) throws SQLException {
+        String query = "SELECT pkCustomerID, FirstName, LastName, PhoneNumber "
+                     + "FROM Customer WHERE pkCustomerID = ?";
+
+        try (Connection conn = new DatabaseConnection().getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, customerID);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Customer(
+                            rs.getInt("pkCustomerID"),
+                            rs.getString("FirstName"),
+                            rs.getString("LastName"),
+                            rs.getString("PhoneNumber"));
+                }
+            }
+        }
+        return null;
+    }
 }

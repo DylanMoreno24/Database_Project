@@ -1,6 +1,7 @@
 package com.databaseproject.gui;
 
 import com.databaseproject.Employee;
+import com.databaseproject.gui.ReservationMenu;
 import javax.swing.*;
 import java.awt.*;
 
@@ -25,17 +26,22 @@ public class MainFrame extends JFrame {
         JButton btnCustomer = new JButton("Customer Menu");
         JButton btnReservation = new JButton("Reservation Menu");
         JButton btnSearch = new JButton("Search Menu");
+        JButton btnRoomSearch = new JButton("Room Search");
         JButton btnExit = new JButton("Exit");
 
         navPanel.add(btnCustomer);
         navPanel.add(btnReservation);
         navPanel.add(btnSearch);
+        navPanel.add(btnRoomSearch);
         navPanel.add(btnExit);
 
         add(navPanel, BorderLayout.CENTER);
 
         // Actions
         btnCustomer.addActionListener(e -> new CustomerFrame().setVisible(true));
+        btnReservation.addActionListener(e -> new ReservationMenu().setVisible(true));
+        btnSearch.addActionListener(e -> new SearchMenu().setVisible(true));
+        btnRoomSearch.addActionListener(e -> new RoomSearch().setVisible(true));
         btnExit.addActionListener(e -> System.exit(0));
     }
 }
